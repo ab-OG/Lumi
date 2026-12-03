@@ -60,6 +60,10 @@
 	<string>$(LUMI_KEYCHAIN_SERVICE_SUFFIX)</string>
 	<key>LumiURLScheme</key>
 	<string>$(LUMI_URL_SCHEME)</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Lumi uses the microphone only when you press the dictation button to write your speech into the composer.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Lumi uses speech recognition to transcribe your dictation locally on this Mac. Audio is not sent anywhere unless you enable network recognition in Voice settings.</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
 	<key>SUAutomaticallyUpdate</key>
