@@ -42,6 +42,7 @@ import PluginGitWorkspace
 import PluginGitToolbar
 import PluginGitChatToolbar
 import GoalTaskPlugin
+import RoutinesPlugin
 import PluginStorage
 import PluginToast
 import PluginCommand
@@ -335,6 +336,7 @@ public struct DefaultPluginFactory: PluginFactory {
             GitToolbarPlugin(),
             GitChatToolbarPlugin(),
             GoalTaskPlugin(),
+            RoutinesPlugin(),
             NettoPlugin(),
             SkillPlugin(),
             XcodeBuildPlugin(),
