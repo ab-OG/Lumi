@@ -33,6 +33,8 @@ inventory, and the PR slicing plan. It is a baseline: counts move as slices land
 | Plugin long tail (EditorService, …) | gate-clean; remaining gaps (if any) need a manual beyond-the-gate audit |
 | On-device English UI + local-model conversation verification | **requires Ankit's Mac** |
 
+| **English stack merged into main (2026-12-03)** | PRs #4, #7, and #22 (cumulative chain #8→#23) are merged; stack PRs #8–#21 closed as contained; #23 merged into the chained base and consolidated through #22. Post-merge verification on main: `check-localization-keys.py all` → 0 findings, `check-tool-failure-strings.py` pass, Vendor PluginManager 32/32 and PluginModelSelector 43/43 tests. Known pre-existing failures on main (not fixed here): DeveloperMode toolbar-registration test; ProjectOverview test target does not compile (`ambiguous use of 'pluginLocalization'`) |
+
 ## Roadmap slice C: approval audit (2026-12-03, `personal/approval-audit`)
 
 Audit trail for user approval decisions, per docs/voice-and-routines-plan.md
@@ -280,3 +282,28 @@ table above is green plus the on-device checks.
 
 GPLv3 LICENSE and upstream README are preserved; upstream remote remains
 CofficLab/Lumi. No upstream files besides those being localized are modified.
+
+## Routines slice (December 3, 2026)
+
+New `Packages/PluginRoutines` (target `RoutinesPlugin`), wired into
+`FactoryLumi` alongside GoalTask. First feature slice after the English
+milestone; every visible string follows the established localization pattern
+from day one (English source keys, en ≡ key, zh-Hans/zh-Hant/zh-HK/zh-TW).
+
+- Model: `Routine` (title, prompt, daily-time or fixed-interval schedule,
+  enabled) + `RoutineRun` history capped at 50 runs per routine.
+- Scheduler: 30-second main-actor poll (`RoutineScheduler`); runs fire only
+  while the app is open, missed slots are skipped, never replayed.
+- Execution: `RoutineRunCoordinator` creates a conversation, commits the
+  prompt verbatim via the explicit-attachment overload (no global-attachment
+  theft), and starts the turn through the normal pipeline, so agent-loop,
+  tools, and approvals apply unchanged.
+- UI: settings pane (list, create/edit sheet, enable toggle, run now, delete,
+  per-routine recent history with singular/plural count labels).
+- Verified on the slice branch: `swift test --package-path Packages/PluginRoutines`
+  → 23 tests in 5 suites pass (schedule/next-fire, due selection, store
+  round-trip + capping, coordinator happy/failure paths, catalog integrity
+  incl. explicit en and zh-Hans runtime lookups); `check-localization-keys.py
+  PluginRoutines` and `all` → 0 findings; `check-tool-failure-strings.py` pass;
+  `swift build --package-path Packages/FactoryLumi` → Build complete (RoutinesPlugin
+  wired in). Full xcodebuild app target not run in this environment.
