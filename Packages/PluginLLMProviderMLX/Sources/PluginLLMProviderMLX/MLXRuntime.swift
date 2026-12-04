@@ -1,11 +1,20 @@
 import Foundation
 import KitLLM
+import LumiLoggingKit
+import MLX
 import MLXLLM
+import os
 @preconcurrency import MLXLMCommon
 
 @MainActor
 final class MLXRuntime {
     static let shared = MLXRuntime()
+
+    private static let logger = Logger(subsystem: "com.coffic.lumi.plugin.llm-provider.mlx", category: "MLXRuntime")
+
+    /// MLX 的 Metal 缓冲区缓存上限。默认无上限，长会话会把统一内存越占越多，
+    /// 在 16GB 机型上直接推高内存压力与 swap；限制后缓存仍可复用但总量有界。
+    private static let memoryCacheLimitBytes = 256 * 1024 * 1024
 
     private var modelContainer: ModelContainer?
     private var currentModelID: String?
@@ -18,6 +27,7 @@ final class MLXRuntime {
     func unload() {
         modelContainer = nil
         currentModelID = nil
+        MLX.Memory.clearCache()
     }
 
     func generate(
@@ -29,6 +39,8 @@ final class MLXRuntime {
         try await ensureModelDownloaded(modelID)
         if currentModelID != modelID {
             modelContainer = nil
+            MLX.Memory.clearCache()
+            MLX.Memory.cacheLimit = Self.memoryCacheLimitBytes
             let directory = MLXModelPaths.modelDirectory(for: modelID)
             do {
                 // mlx-swift-lm 3.x 要求显式提供 TokenizerLoader（权重下载由 Lumi 自行管理，
@@ -66,27 +78,39 @@ final class MLXRuntime {
         }
         guard !messages.isEmpty else { throw MLXProviderError.emptyPrompt }
         let input = UserInput(chat: messages, tools: mlxTools(from: request.tools))
-        let prepared = try await container.prepare(input: input)
-        let stream = try await container.generate(input: prepared, parameters: GenerateParameters(temperature: 0.7))
+        do {
+            // 每轮生成结束后释放 MLX 内部缓冲区缓存与临时 KV 显存，
+            // 让统一内存回到系统（对 16GB 机型尤其重要）。
+            defer {
+                Self.logger.debug(
+                    "MLX generation finished: active=\(MLX.Memory.activeMemory / 1024 / 1024)MB peak=\(MLX.Memory.peakMemory / 1024 / 1024)MB"
+                )
+                MLX.Memory.clearCache()
+            }
+            let prepared = try await container.prepare(input: input)
+            let stream = try await container.generate(input: prepared, parameters: GenerateParameters(temperature: 0.7))
 
-        var content = ""
-        var toolCalls: [LLMToolCall] = []
-        for await result in stream {
-            try Task.checkCancellation()
-            if let text = result.chunk {
-                content += text
-                await onChunk(LLMStreamChunk(content: text, eventTitle: pluginLocalization.string("Generating")))
+            var content = ""
+            var toolCalls: [LLMToolCall] = []
+            for await result in stream {
+                try Task.checkCancellation()
+                if let text = result.chunk {
+                    content += text
+                    await onChunk(LLMStreamChunk(content: text, eventTitle: pluginLocalization.string("Generating")))
+                }
+                if let toolCall = result.toolCall {
+                    let arguments = (try? JSONSerialization.data(withJSONObject: toolCall.function.arguments.mapValues { $0.anyValue }))
+                        .flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
+                    let call = LLMToolCall(id: UUID().uuidString, name: toolCall.function.name, arguments: arguments)
+                    toolCalls.append(call)
+                    await onChunk(LLMStreamChunk(eventTitle: pluginLocalization.string("Tool call"), toolCalls: [call]))
+                }
             }
-            if let toolCall = result.toolCall {
-                let arguments = (try? JSONSerialization.data(withJSONObject: toolCall.function.arguments.mapValues { $0.anyValue }))
-                    .flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
-                let call = LLMToolCall(id: UUID().uuidString, name: toolCall.function.name, arguments: arguments)
-                toolCalls.append(call)
-                await onChunk(LLMStreamChunk(eventTitle: pluginLocalization.string("Tool call"), toolCalls: [call]))
-            }
+            await onChunk(LLMStreamChunk(isDone: true, eventTitle: pluginLocalization.string("Finished")))
+            return LLMResponse(content: content, model: modelID, toolCalls: toolCalls.isEmpty ? nil : toolCalls)
+        } catch {
+            throw error
         }
-        await onChunk(LLMStreamChunk(isDone: true, eventTitle: pluginLocalization.string("Finished")))
-        return LLMResponse(content: content, model: modelID, toolCalls: toolCalls.isEmpty ? nil : toolCalls)
     }
 
     private func mlxTools(from tools: [LLMFunctionSchema]?) -> [[String: Sendable]]? {

@@ -15,6 +15,7 @@ let package = Package(
         .package(path: "../KitLLM"),
         .package(path: "../KitDownload"),
         .package(path: "../../Vendor/mlx-swift-lm"),
+        .package(path: "../../Vendor/mlx-swift"),
         .package(
             url: "https://github.com/huggingface/swift-transformers.git",
             exact: "1.4.0"
@@ -32,6 +33,7 @@ let package = Package(
                 .product(name: "ProviderStorage", package: "LumiProviders"),
                 .product(name: "KitLLM", package: "KitLLM"),
                 .product(name: "KitDownload", package: "KitDownload"),
+                .product(name: "MLX", package: "mlx-swift"),
                 .product(name: "MLXLLM", package: "mlx-swift-lm"),
                 .product(name: "MLXLMCommon", package: "mlx-swift-lm"),
                 .product(name: "Tokenizers", package: "swift-transformers"),
