@@ -34,7 +34,7 @@ public struct RecallMemoryTool: SuperAgentTool, @unchecked Sendable {
 
     public func displayDescription(for arguments: [String: ToolArgument]) -> String {
         guard let id = MemoryToolSupport.string(arguments, "id") else { return "Recall memory" }
-        return "回忆记忆：\(id)"
+        return String(format: pluginLocalization.string("Recall memory: %@"), id)
     }
 
     public func execute(arguments: [String: ToolArgument]) async throws -> String {

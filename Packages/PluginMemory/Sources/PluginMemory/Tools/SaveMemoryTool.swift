@@ -38,7 +38,7 @@ public struct SaveMemoryTool: SuperAgentTool, @unchecked Sendable {
 
     public func displayDescription(for arguments: [String: ToolArgument]) -> String {
         guard let name = MemoryToolSupport.string(arguments, "name") else { return "Save memory" }
-        return "保存记忆：\(name)"
+        return String(format: pluginLocalization.string("Save memory: %@"), name)
     }
 
     public func execute(arguments: [String: ToolArgument]) async throws -> String {

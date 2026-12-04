@@ -42,12 +42,12 @@ enum MLXDownloadError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .invalidModelID(let id): return "无效的模型 ID：\(id)"
-        case .invalidResponse: return "无法读取 Hugging Face 模型文件列表"
-        case .httpError(let code): return "Hugging Face 请求失败（HTTP \(code)）"
-        case .noFilesAvailable: return "模型没有可下载的文件"
-        case .missingRequiredFiles: return "模型缺少 MLX 所需的配置文件"
-        case .incompleteFile(let path): return "模型文件未完整下载：\(path)"
+        case .invalidModelID(let id): return String(format: pluginLocalization.string("Invalid model ID: %@"), id)
+        case .invalidResponse: return pluginLocalization.string("Could not read the Hugging Face model file list")
+        case .httpError(let code): return String(format: pluginLocalization.string("Hugging Face request failed (HTTP %lld)"), code)
+        case .noFilesAvailable: return pluginLocalization.string("The model has no downloadable files")
+        case .missingRequiredFiles: return pluginLocalization.string("The model is missing configuration files required by MLX")
+        case .incompleteFile(let path): return String(format: pluginLocalization.string("Model file did not download completely: %@"), path)
         }
     }
 }

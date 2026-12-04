@@ -3,11 +3,13 @@ import PackageDescription
 
 let package = Package(
     name: "PluginLLMProviderMLX",
+    defaultLocalization: "en",
     platforms: [.macOS("14.0"), .iOS(.v17)],
     products: [.library(name: "PluginLLMProviderMLX", targets: ["PluginLLMProviderMLX"])],
     dependencies: [
         .package(path: "../../Vendor/LumiProviders"),
         .package(path: "../../Vendor/LumiLogging"),
+        .package(path: "../../Vendor/LumiLocalization"),
         .package(path: "../../Vendor/LumiKernel"),
         .package(path: "../ProviderLLMManager"),
         .package(path: "../KitLLM"),
@@ -24,6 +26,7 @@ let package = Package(
             name: "PluginLLMProviderMLX",
             dependencies: [
                 .product(name: "LumiLoggingKit", package: "LumiLogging"),
+                .product(name: "LumiLocalizationKit", package: "LumiLocalization"),
                 .product(name: "KernelCore", package: "LumiKernel"),
                 .product(name: "ProviderLLMManager", package: "ProviderLLMManager"),
                 .product(name: "ProviderStorage", package: "LumiProviders"),
@@ -34,7 +37,8 @@ let package = Package(
                 .product(name: "Tokenizers", package: "swift-transformers"),
                 .product(name: "KitTestIsolation", package: "KitTestSupport"),
             ],
-            path: "Sources/PluginLLMProviderMLX"
+            path: "Sources/PluginLLMProviderMLX",
+            resources: [.process("Resources")]
         ),
         .testTarget(
             name: "PluginLLMProviderMLXTests",

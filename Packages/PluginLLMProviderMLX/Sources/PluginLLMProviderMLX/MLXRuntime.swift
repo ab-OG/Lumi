@@ -40,7 +40,7 @@ final class MLXRuntime {
             }
             currentModelID = modelID
         }
-        guard let container = modelContainer else { throw MLXProviderError.loadFailed("模型容器未就绪") }
+        guard let container = modelContainer else { throw MLXProviderError.loadFailed(pluginLocalization.string("Model container is not ready")) }
 
         let lastUserImages = request.messages.last(where: { $0.role == .user })?.images ?? []
         let imageURLs = try lastUserImages.enumerated().map { index, image in
@@ -75,17 +75,17 @@ final class MLXRuntime {
             try Task.checkCancellation()
             if let text = result.chunk {
                 content += text
-                await onChunk(LLMStreamChunk(content: text, eventTitle: "生成中"))
+                await onChunk(LLMStreamChunk(content: text, eventTitle: pluginLocalization.string("Generating")))
             }
             if let toolCall = result.toolCall {
                 let arguments = (try? JSONSerialization.data(withJSONObject: toolCall.function.arguments.mapValues { $0.anyValue }))
                     .flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
                 let call = LLMToolCall(id: UUID().uuidString, name: toolCall.function.name, arguments: arguments)
                 toolCalls.append(call)
-                await onChunk(LLMStreamChunk(eventTitle: "工具调用", toolCalls: [call]))
+                await onChunk(LLMStreamChunk(eventTitle: pluginLocalization.string("Tool call"), toolCalls: [call]))
             }
         }
-        await onChunk(LLMStreamChunk(isDone: true, eventTitle: "结束"))
+        await onChunk(LLMStreamChunk(isDone: true, eventTitle: pluginLocalization.string("Finished")))
         return LLMResponse(content: content, model: modelID, toolCalls: toolCalls.isEmpty ? nil : toolCalls)
     }
 
@@ -122,7 +122,7 @@ final class MLXRuntime {
         }
         await MLXDownloadManager.shared.download(modelID: modelID)
         guard MLXModelDownloader.isComplete(directory: MLXModelPaths.modelDirectory(for: modelID)) else {
-            throw MLXProviderError.downloadFailed("模型下载未完成")
+            throw MLXProviderError.downloadFailed(pluginLocalization.string("Model download did not complete"))
         }
     }
 

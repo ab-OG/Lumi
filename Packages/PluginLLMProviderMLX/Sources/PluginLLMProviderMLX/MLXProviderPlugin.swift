@@ -17,8 +17,8 @@ public final class MLXProviderPlugin: SuperPlugin, PluginDataMigrating, SuperLog
     public let order = 100
     public let metadata = PluginMetadata(
         id: "com.coffic.lumi.plugin.llm-provider.mlx",
-        name: "MLX 本地供应商",
-        description: "在 Apple Silicon 上下载并运行 MLX 本地模型。",
+        name: pluginLocalization.string("MLX local provider"),
+        description: pluginLocalization.string("Download and run MLX local models on Apple Silicon."),
         category: .llm,
         stage: .stable,
         policy: .alwaysOn

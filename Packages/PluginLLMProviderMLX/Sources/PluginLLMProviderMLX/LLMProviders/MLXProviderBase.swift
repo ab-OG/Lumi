@@ -13,7 +13,7 @@ class MLXProviderBase: SuperLLMProvider, LLMStreamingProviding {
         providerInfo = LLMProviderInfo(
             id: providerID,
             displayName: displayName,
-            description: "Apple Silicon 上的 MLX 本地模型",
+            description: pluginLocalization.string("MLX local models on Apple Silicon"),
             defaultModel: models.first?.id ?? "",
             models: models.map {
                 LLMModelInfo(
