@@ -22,12 +22,12 @@ struct AboutView: View {
         LandingHero(
             icon: "shippingbox",
             accent: theme.primary,
-            tagline: L("在应用里直接管理 App Store Connect:应用、元数据、截图与版本,一站式提交上架。"),
-            chips: [L("元数据"), L("截图"), L("版本管理")],
+            tagline: L("Manage App Store Connect right in the app: apps, metadata, screenshots, and versions — submit for release in one place."),
+            chips: [L("Metadata"), L("Screenshots"), L("Version Management")],
             metrics: [
-                .init(value: "4", label: L("核心能力")),
-                .init(value: "1", label: L("API 密钥")),
-                .init(value: "0", label: L("离开应用"))
+                .init(value: "4", label: L("Core Capabilities")),
+                .init(value: "1", label: L("API Key")),
+                .init(value: "0", label: L("Without Leaving the App"))
             ]
         )
         .landingAppear(delay: 0)
@@ -36,20 +36,20 @@ struct AboutView: View {
     // MARK: - 核心能力
 
     private var featuresSection: some View {
-        LandingSection(title: L("核心能力"), icon: "square.grid.2x2", subtitle: L("覆盖上架日常的各个环节")) {
+        LandingSection(title: L("Core Capabilities"), icon: "square.grid.2x2", subtitle: L("Covers every step of the release routine")) {
             LandingFeatureGrid(items: [
                 .init(icon: "app.dashed", tint: theme.primary,
-                      title: L("应用管理"),
-                      description: L("集中管理你的 App Store Connect 应用、元数据与截图。")),
+                      title: L("App Management"),
+                      description: L("Manage your App Store Connect apps, metadata, and screenshots in one place.")),
                 .init(icon: "photo.on.rectangle", tint: theme.info,
-                      title: L("截图管理"),
-                      description: L("上传、预览并整理各机型的应用截图。")),
+                      title: L("Screenshot Management"),
+                      description: L("Upload, preview, and organize app screenshots for every device.")),
                 .init(icon: "text.alignleft", tint: theme.warning,
-                      title: L("元数据编辑"),
-                      description: L("编辑应用信息、描述与关键词等本地化文案。")),
+                      title: L("Metadata Editing"),
+                      description: L("Edit localized copy such as app info, description, and keywords.")),
                 .init(icon: "clock.arrow.circlepath", tint: theme.success,
-                      title: L("版本管理"),
-                      description: L("创建并管理用于提交的各个应用版本。"))
+                      title: L("Version Management"),
+                      description: L("Create and manage app versions for submission."))
             ])
         }
         .landingAppear(delay: 0.05)
@@ -58,12 +58,12 @@ struct AboutView: View {
     // MARK: - 工作流
 
     private var workflowSection: some View {
-        LandingSection(title: L("工作流"), icon: "arrow.triangle.branch.and.merge", subtitle: L("从连接到提交,四步完成")) {
+        LandingSection(title: L("Workflows"), icon: "arrow.triangle.branch.and.merge", subtitle: L("Four steps from connection to submission")) {
             LandingStepFlow(steps: [
-                .init(title: L("连接 API"), description: L("在插件设置中配置 App Store Connect API 密钥。"), icon: "key.fill"),
-                .init(title: L("拉取应用"), description: L("获取应用信息与现有元数据。")),
-                .init(title: L("编辑与上传"), description: L("修改文案、上传截图,实时预览效果。")),
-                .init(title: L("提交变更"), description: L("将改动直接提交到 App Store Connect。"))
+                .init(title: L("Connect the API"), description: L("Configure your App Store Connect API key in the plugin settings."), icon: "key.fill"),
+                .init(title: L("Fetch Apps"), description: L("Fetch app info and existing metadata.")),
+                .init(title: L("Edit & Upload"), description: L("Update copy, upload screenshots, and preview changes live.")),
+                .init(title: L("Submit Changes"), description: L("Submit your changes directly to App Store Connect."))
             ])
         }
         .landingAppear(delay: 0.1)
@@ -72,12 +72,12 @@ struct AboutView: View {
     // MARK: - 使用提示
 
     private var tipsSection: some View {
-        LandingSection(title: L("使用提示"), icon: "lightbulb") {
+        LandingSection(title: L("Tips"), icon: "lightbulb") {
             AppCard(style: .subtle, cornerRadius: 12) {
                 VStack(alignment: .leading, spacing: 10) {
-                    tipRow(L("先在插件设置里配置好 API 密钥。"))
-                    tipRow(L("从工具栏选择要管理的应用。"))
-                    tipRow(L("所有改动都会直接提交到 App Store Connect。"))
+                    tipRow(L("Configure your API key in the plugin settings first."))
+                    tipRow(L("Pick the app you want to manage from the toolbar."))
+                    tipRow(L("All changes are submitted directly to App Store Connect."))
                 }
             }
         }

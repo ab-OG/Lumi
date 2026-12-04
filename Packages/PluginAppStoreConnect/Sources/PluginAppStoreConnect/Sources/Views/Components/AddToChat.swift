@@ -109,10 +109,10 @@ private struct AppStoreConnectAddToChatModifier: ViewModifier {
                 }
                 if let urlString = fields["previewURL"], !urlString.isEmpty, urlString != "-", let url = URL(string: urlString) {
                     Divider()
-                    Button(AppStoreConnectLocalization.string("在浏览器打开图片")) {
+                    Button(AppStoreConnectLocalization.string("Open Image in Browser")) {
                         NSWorkspace.shared.open(url)
                     }
-                    Button(AppStoreConnectLocalization.string("下载图片到下载目录")) {
+                    Button(AppStoreConnectLocalization.string("Download Image to Downloads")) {
                         Task { await downloadImageToDownloads(from: url) }
                     }
                 }

@@ -14,7 +14,7 @@ public struct ClipboardHistoryView: View {
             // Header / Search
             HStack {
                 GlassTextField(
-                    title: "搜索",
+                    title: pluginLocalization.string("Search"),
                     text: $viewModel.searchText,
                     placeholder: pluginLocalization.string("Search clipboard history...")
                 )

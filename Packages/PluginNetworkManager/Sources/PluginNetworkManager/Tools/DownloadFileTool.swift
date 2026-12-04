@@ -119,7 +119,7 @@ struct DownloadFileTool: SuperAgentTool, SuperLog {
                 let statusCode = (response as? HTTPURLResponse)?.statusCode ?? -1
                 throw ToolExecutionError.executionFailed(
                     toolName: name,
-                    reason: "下载失败: HTTP \(statusCode)\nURL: \(url.absoluteString)"
+                    reason: String(format: pluginLocalization.string("Download failed: %@"), "HTTP \(statusCode)\nURL: \(url.absoluteString)")
                 )
             }
 
@@ -136,7 +136,7 @@ struct DownloadFileTool: SuperAgentTool, SuperLog {
         } catch {
             throw ToolExecutionError.executionFailed(
                 toolName: name,
-                reason: "下载失败: \(error.localizedDescription)\nURL: \(url.absoluteString)"
+                reason: String(format: pluginLocalization.string("Download failed: %@"), "\(error.localizedDescription)\nURL: \(url.absoluteString)")
             )
         }
     }

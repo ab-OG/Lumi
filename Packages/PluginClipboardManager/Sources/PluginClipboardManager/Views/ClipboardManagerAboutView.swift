@@ -22,12 +22,12 @@ struct ClipboardManagerAboutView: View {
         LandingHero(
             icon: "square.on.square",
             accent: theme.info,
-            tagline: L("自动记录每一次复制,随时回溯、搜索、复用,让剪贴板不再「阅后即焚」。"),
-            chips: [L("历史记录"), L("文本片段"), L("全文搜索")],
+            tagline: L("Record every copy automatically — revisit, search, and reuse it anytime, so your clipboard history is never lost."),
+            chips: [L("History"), L("Snippets"), L("Full-Text Search")],
             metrics: [
-                .init(value: "4", label: L("核心功能")),
-                .init(value: "3", label: L("内容类型")),
-                .init(value: "∞", label: L("可回溯"))
+                .init(value: "4", label: L("Core Features")),
+                .init(value: "3", label: L("Content Types")),
+                .init(value: "∞", label: L("Traceable"))
             ]
         )
         .landingAppear(delay: 0)
@@ -36,20 +36,20 @@ struct ClipboardManagerAboutView: View {
     // MARK: - 核心功能
 
     private var featuresSection: some View {
-        LandingSection(title: L("核心功能"), icon: "square.grid.2x2", subtitle: L("把剪贴板变成可检索的个人知识")) {
+        LandingSection(title: L("Core Features"), icon: "square.grid.2x2", subtitle: L("Turn your clipboard into searchable personal knowledge")) {
             LandingFeatureGrid(items: [
                 .init(icon: "square.on.square", tint: theme.primary,
-                      title: L("剪贴板历史"),
-                      description: L("持续追踪剪贴板变化,随时访问之前的复制内容。")),
+                      title: L("Clipboard History"),
+                      description: L("Tracks clipboard changes so you can access anything you copied before.")),
                 .init(icon: "scissors", tint: theme.warning,
-                      title: L("片段管理"),
-                      description: L("保存常用文本片段,一键插入,告别重复输入。")),
+                      title: L("Snippet Management"),
+                      description: L("Save frequently used snippets and insert them with one click — no more retyping.")),
                 .init(icon: "magnifyingglass", tint: theme.info,
-                      title: L("快速搜索"),
-                      description: L("在历史记录中全文检索,瞬间定位需要的内容。")),
+                      title: L("Quick Search"),
+                      description: L("Full-text search across history to find what you need instantly.")),
                 .init(icon: "trash", tint: theme.error,
-                      title: L("自动清理"),
-                      description: L("按策略自动回收过期条目,占用始终可控。"))
+                      title: L("Auto-Cleanup"),
+                      description: L("Automatically recycles expired entries by policy to keep storage in check."))
             ])
         }
         .landingAppear(delay: 0.05)
@@ -58,12 +58,12 @@ struct ClipboardManagerAboutView: View {
     // MARK: - 工作原理
 
     private var howItWorksSection: some View {
-        LandingSection(title: L("工作原理"), icon: "gearshape.2", subtitle: L("本地存储、随用随取")) {
+        LandingSection(title: L("How It Works"), icon: "gearshape.2", subtitle: L("Stored locally, ready when you need it")) {
             LandingStepFlow(steps: [
-                .init(title: L("自动监听"), description: L("后台静默监听剪贴板的变化。"), icon: "antenna.radiowaves.left.and.right"),
-                .init(title: L("本地入库"), description: L("历史安全保存在本地数据库,不上传任何服务器。")),
-                .init(title: L("检索过滤"), description: L("提供搜索与筛选,快速找到目标条目。")),
-                .init(title: L("多类型支持"), description: L("兼容文本、图片与富文本内容。"))
+                .init(title: L("Automatic Monitoring"), description: L("Quietly monitors clipboard changes in the background."), icon: "antenna.radiowaves.left.and.right"),
+                .init(title: L("Local Storage"), description: L("History is safely stored in a local database — nothing is uploaded to any server.")),
+                .init(title: L("Search & Filter"), description: L("Search and filter to find the right entry fast.")),
+                .init(title: L("Multi-Type Support"), description: L("Works with text, images, and rich text."))
             ])
         }
         .landingAppear(delay: 0.1)
@@ -72,12 +72,12 @@ struct ClipboardManagerAboutView: View {
     // MARK: - 使用技巧
 
     private var tipsSection: some View {
-        LandingSection(title: L("使用技巧"), icon: "lightbulb") {
+        LandingSection(title: L("Tips"), icon: "lightbulb") {
             AppCard(style: .subtle, cornerRadius: 12) {
                 VStack(alignment: .leading, spacing: 10) {
-                    tipRow(L("用快捷键快速唤出剪贴板面板。"))
-                    tipRow(L("把高频内容置顶,长期保持可用。"))
-                    tipRow(L("按需调整自动清理策略,平衡历史与存储。"))
+                    tipRow(L("Use a keyboard shortcut to bring up the clipboard panel quickly."))
+                    tipRow(L("Pin frequently used items to keep them at hand."))
+                    tipRow(L("Adjust the auto-cleanup policy to balance history and storage."))
                 }
             }
         }
