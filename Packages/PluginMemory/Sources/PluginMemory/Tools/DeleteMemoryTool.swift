@@ -34,7 +34,7 @@ public struct DeleteMemoryTool: SuperAgentTool, @unchecked Sendable {
 
     public func displayDescription(for arguments: [String: ToolArgument]) -> String {
         guard let id = MemoryToolSupport.string(arguments, "id") else { return "Delete memory" }
-        return "删除记忆：\(id)"
+        return String(format: pluginLocalization.string("Delete memory: %@"), id)
     }
 
     public func execute(arguments: [String: ToolArgument]) async throws -> String {

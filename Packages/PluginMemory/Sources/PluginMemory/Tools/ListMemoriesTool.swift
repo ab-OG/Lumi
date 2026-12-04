@@ -31,14 +31,14 @@ public struct ListMemoriesTool: SuperAgentTool, @unchecked Sendable {
     }
 
     public func displayDescription(for arguments: [String: ToolArgument]) -> String {
-        "列出记忆"
+        pluginLocalization.string("List memories")
     }
 
     public func execute(arguments: [String: ToolArgument]) async throws -> String {
         let scope = MemoryToolSupport.scope(arguments)
         let projectPath = await MainActor.run { projectCapability.currentProjectPath }
         let items = await storage.list(scope: scope, projectPath: scope == .project ? projectPath : nil)
-        guard !items.isEmpty else { return "暂无保存的记忆（\(scope.rawValue)）" }
+        guard !items.isEmpty else { return String(format: pluginLocalization.string("No saved memories (%@)"), scope.rawValue) }
         return items.map { "• `\($0.id)` — \($0.name)（\($0.type.rawValue)）" }.joined(separator: "\n")
     }
 }

@@ -10,12 +10,12 @@ enum MLXProviderError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .unsupportedPlatform: return "MLX 仅支持 Apple Silicon Mac"
-        case .emptyPrompt: return "消息内容为空"
-        case .modelNotAvailable(let model): return "MLX 模型未注册：\(model)"
-        case .invalidModelID(let model): return "无效的 Hugging Face 模型 ID：\(model)"
-        case .downloadFailed(let detail): return "MLX 模型下载失败：\(detail)"
-        case .loadFailed(let detail): return "MLX 模型加载失败：\(detail)"
+        case .unsupportedPlatform: return pluginLocalization.string("MLX is only supported on Apple Silicon Macs")
+        case .emptyPrompt: return pluginLocalization.string("Message content is empty")
+        case .modelNotAvailable(let model): return String(format: pluginLocalization.string("MLX model is not registered: %@"), model)
+        case .invalidModelID(let model): return String(format: pluginLocalization.string("Invalid Hugging Face model ID: %@"), model)
+        case .downloadFailed(let detail): return String(format: pluginLocalization.string("MLX model download failed: %@"), detail)
+        case .loadFailed(let detail): return String(format: pluginLocalization.string("MLX model failed to load: %@"), detail)
         }
     }
 }

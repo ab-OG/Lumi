@@ -23,16 +23,16 @@ struct WebServerSettingsView: View {
 
     private var statusSection: some View {
         AppSettingSection(
-            title: "状态",
+            title: pluginLocalization.string("Status"),
             titleAlignment: .leading
         ) {
             VStack(spacing: 0) {
                 AppSettingRow(
-                    title: "运行状态",
-                    description: server.isRunning ? "服务正在接受本机 HTTP 请求。" : "服务当前未运行。",
+                    title: pluginLocalization.string("Run status"),
+                    description: server.isRunning ? pluginLocalization.string("The service is accepting local HTTP requests.") : pluginLocalization.string("The service is not running."),
                     icon: "power"
                 ) {
-                    Text(server.isRunning ? "运行中" : "已停止")
+                    Text(server.isRunning ? pluginLocalization.string("Running") : pluginLocalization.string("Stopped"))
                         .font(.appCaption)
                         .foregroundStyle(server.isRunning ? .green : .secondary)
                         .padding(.horizontal, 8)
@@ -47,8 +47,8 @@ struct WebServerSettingsView: View {
                     .padding(.vertical, 8)
 
                 AppSettingRow(
-                    title: "已注册路由",
-                    description: "由已启用插件提供的 HTTP 路由数量。",
+                    title: pluginLocalization.string("Registered routes"),
+                    description: pluginLocalization.string("Number of HTTP routes provided by enabled plugins."),
                     icon: "link"
                 ) {
                     Text("\(server.registeredRouteCount)")
@@ -69,13 +69,13 @@ struct WebServerSettingsView: View {
 
     private var connectionSection: some View {
         AppSettingSection(
-            title: "连接信息",
+            title: pluginLocalization.string("Connection"),
             titleAlignment: .leading
         ) {
             VStack(spacing: 0) {
                 AppSettingRow(
-                    title: "监听地址",
-                    description: server.listenHost == "127.0.0.1" ? "仅本机可访问。" : "可能可被局域网设备访问。",
+                    title: pluginLocalization.string("Listen address"),
+                    description: server.listenHost == "127.0.0.1" ? pluginLocalization.string("Only accessible from this Mac.") : pluginLocalization.string("May be reachable by devices on the local network."),
                     icon: "network"
                 ) {
                     Text(server.listenHost)
@@ -93,8 +93,8 @@ struct WebServerSettingsView: View {
                     .padding(.vertical, 8)
 
                 AppSettingRow(
-                    title: "端口",
-                    description: "服务配置端口；启动成功后使用该端口访问。",
+                    title: pluginLocalization.string("Port"),
+                    description: pluginLocalization.string("Configured service port; use it to access the service once it starts."),
                     icon: "number"
                 ) {
                     Text("\(server.boundPort ?? server.port)")
@@ -112,11 +112,11 @@ struct WebServerSettingsView: View {
                     .padding(.vertical, 8)
 
                 AppSettingRow(
-                    title: "认证",
-                    description: "请求是否需要 Bearer Token。",
+                    title: pluginLocalization.string("Authentication"),
+                    description: pluginLocalization.string("Whether requests require a Bearer Token."),
                     icon: "lock.shield"
                 ) {
-                    Text(server.hasAuthentication ? "已启用" : "未配置")
+                    Text(server.hasAuthentication ? pluginLocalization.string("Enabled") : pluginLocalization.string("Not configured"))
                         .font(.appCaption)
                         .foregroundStyle(server.hasAuthentication ? .green : .secondary)
                         .padding(.horizontal, 8)
@@ -134,12 +134,12 @@ struct WebServerSettingsView: View {
 
     private var discoverySection: some View {
         AppSettingSection(
-            title: "发现接口",
+            title: pluginLocalization.string("Discovery"),
             titleAlignment: .leading
         ) {
             AppSettingRow(
                 title: "GET /api/plugins",
-                description: "列出当前已注册的 Web Server 路由。",
+                description: pluginLocalization.string("Lists the currently registered Web Server routes."),
                 icon: "doc.plaintext"
             ) {
                 Text("HTTP")

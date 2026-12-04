@@ -42,8 +42,8 @@ struct MemorySettingsView: View {
 
     var body: some View {
         PluginSettingsScaffold(
-            title: "记忆管理",
-            subtitle: "查看和管理 Agent 持久化的记忆条目",
+            title: pluginLocalization.string("Memory Management"),
+            subtitle: pluginLocalization.string("View and manage memory entries persisted by the Agent"),
             showHeader: false,
             scrollsContent: false
         ) {
@@ -51,7 +51,7 @@ struct MemorySettingsView: View {
                 VStack(spacing: 0) {
                     HStack {
                         Spacer()
-                        AppButton("刷新", systemImage: "arrow.clockwise", size: .small) {
+                        AppButton(pluginLocalization.string("Refresh"), systemImage: "arrow.clockwise", size: .small) {
                             Task { await reloadItems() }
                         }
                     }
@@ -82,18 +82,18 @@ struct MemorySettingsView: View {
         .task {
             await reloadItems()
         }
-        .alert("确认删除", isPresented: $showDeleteConfirmation) {
-            Button("取消", role: .cancel) {
+        .alert(pluginLocalization.string("Confirm Delete"), isPresented: $showDeleteConfirmation) {
+            Button(pluginLocalization.string("Cancel"), role: .cancel) {
                 itemToDelete = nil
             }
-            Button("删除", role: .destructive) {
+            Button(pluginLocalization.string("Delete"), role: .destructive) {
                 if let item = itemToDelete {
                     Task { await deleteItem(item) }
                 }
             }
         } message: {
             if let item = itemToDelete {
-                Text("确定要删除记忆「\(item.name)」吗？此操作不可撤销。")
+                Text(String(format: pluginLocalization.string("Delete memory %@? This action cannot be undone."), item.name))
             }
         }
     }
@@ -111,7 +111,7 @@ struct MemorySettingsView: View {
                 VStack(spacing: 12) {
                     ProgressView()
                         .controlSize(.small)
-                    Text("加载中...")
+                    Text(pluginLocalization.string("Loading..."))
                         .font(.appCaption)
                         .foregroundStyle(theme.textSecondary)
                 }
@@ -119,7 +119,7 @@ struct MemorySettingsView: View {
             } else if filteredItems.isEmpty {
                 AppEmptyState(
                     icon: "brain",
-                    title: searchQuery.isEmpty ? "暂无记忆条目" : "没有匹配的记忆"
+                    title: searchQuery.isEmpty ? pluginLocalization.string("No memory entries") : pluginLocalization.string("No matching memories")
                 )
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
@@ -140,8 +140,8 @@ struct MemorySettingsView: View {
     private var scopeTabs: some View {
         AppTabBar(
             tabs: [
-                AppTabBar.Tab(title: "全局", id: "global"),
-                AppTabBar.Tab(title: "项目", id: "project"),
+                AppTabBar.Tab(title: pluginLocalization.string("Global"), id: "global"),
+                AppTabBar.Tab(title: pluginLocalization.string("Project"), id: "project"),
             ],
             selectedTab: Binding(
                 get: { selectedScope.rawValue },
@@ -159,7 +159,7 @@ struct MemorySettingsView: View {
     private var typeFilter: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 6) {
-                typeChip(label: "全部", type: nil)
+                typeChip(label: pluginLocalization.string("All"), type: nil)
                 ForEach(MemoryType.allCases, id: \.self) { type in
                     typeChip(label: type.displayName, type: type)
                 }
@@ -192,7 +192,7 @@ struct MemorySettingsView: View {
             Image(systemName: "magnifyingglass")
                 .font(.appCaption)
                 .foregroundStyle(theme.textTertiary)
-            TextField("搜索记忆...", text: $searchQuery)
+            TextField(pluginLocalization.string("Search memories..."), text: $searchQuery)
                 .textFieldStyle(.plain)
                 .font(.appCaption)
             if !searchQuery.isEmpty {
@@ -280,7 +280,7 @@ struct MemorySettingsView: View {
                                 .background(theme.error.opacity(0.1), in: Circle())
                         }
                         .buttonStyle(.plain)
-                        .help("删除记忆")
+                        .help(pluginLocalization.string("Delete memory"))
                     }
 
                     if !memory.description.isEmpty {
@@ -314,7 +314,7 @@ struct MemorySettingsView: View {
             VStack(spacing: 12) {
                 AppEmptyState(
                     icon: "brain",
-                    title: "选择一条记忆查看详情"
+                    title: pluginLocalization.string("Select a memory to see details")
                 )
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)

@@ -43,7 +43,7 @@ public final class WebServerPlugin: SuperPlugin, SuperLog {
     public let metadata = PluginMetadata(
         id: "com.coffic.lumi.plugin.web-server",
         name: "Web Server",
-        description: "为本地工具提供仅回环可访问的 HTTP API。",
+        description: pluginLocalization.string("Provides a loopback-only HTTP API for local tools."),
         category: .integration,
         stage: .preview,
         policy: .required
@@ -183,7 +183,7 @@ public final class WebServerPlugin: SuperPlugin, SuperLog {
             WebRouteBuilder(prefix: "theme-manager")
                 .get(
                     "/api/plugins/theme-manager/themes",
-                    description: "列出全部主题及当前选中"
+                    description: pluginLocalization.string("Lists all themes and the current selection")
                 ) { _ in
                     struct ThemeList: Encodable {
                         struct Item: Encodable { let id: String; let name: String; let selected: Bool }
@@ -199,7 +199,7 @@ public final class WebServerPlugin: SuperPlugin, SuperLog {
                 }
                 .post(
                     "/api/plugins/theme-manager/themes/:id/select",
-                    description: "切换到指定主题"
+                    description: pluginLocalization.string("Switch to the specified theme")
                 ) { request in
                     let themeID = try request.requirePathParameter("id")
                     do {

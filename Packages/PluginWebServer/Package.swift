@@ -21,6 +21,7 @@ let package = Package(
         .package(path: "../ProviderToolManager"),
         .package(path: "../KitAgentTool"),
         .package(path: "../../Vendor/LumiLogging"),
+        .package(path: "../../Vendor/LumiLocalization"),
     ],
     targets: [
         .target(
@@ -39,8 +40,10 @@ let package = Package(
                 "KitWebServer",
                 "KitWebAPI",
                 .product(name: "LumiLoggingKit", package: "LumiLogging"),
+                .product(name: "LumiLocalizationKit", package: "LumiLocalization"),
                 "LumiUI",
-            ]
+            ],
+            resources: [.process("../../Resources/Localizable.xcstrings")]
         ),
         .testTarget(
             name: "PluginWebServerTests",
