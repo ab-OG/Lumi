@@ -1,4 +1,5 @@
 import Foundation
+import LumiLocalizationKit
 import os
 
 /// LLM 供应商基类（零项目依赖，纯系统框架实现）。
@@ -116,7 +117,7 @@ open class VendorLLMProvider: SuperLLMProvider, LLMStreamingProviding {
 
     private func sendOpenAI(_ request: LLMRequest) async throws -> LLMResponse {
         guard let configuration = openAIConfiguration else {
-            throw VendorAPIError.requestFailed("\(providerInfo.displayName) 未配置 OpenAI 端点")
+            throw VendorAPIError.requestFailed(String(format: pluginLocalization.string("%@ has no OpenAI endpoint configured"), providerInfo.displayName))
         }
         let adapter = OpenAICompatibleProviderAdapter(configuration: configuration)
         let (tools, reverseMap) = toolSchemas(from: request.tools)
@@ -157,7 +158,7 @@ open class VendorLLMProvider: SuperLLMProvider, LLMStreamingProviding {
 
     private func sendAnthropic(_ request: LLMRequest) async throws -> LLMResponse {
         guard let configuration = anthropicConfiguration else {
-            throw VendorAPIError.requestFailed("\(providerInfo.displayName) 未配置 Anthropic 端点")
+            throw VendorAPIError.requestFailed(String(format: pluginLocalization.string("%@ has no Anthropic endpoint configured"), providerInfo.displayName))
         }
         let adapter = AnthropicCompatibleProviderAdapter(configuration: configuration)
         let (tools, reverseMap) = toolSchemas(from: request.tools)
@@ -235,7 +236,7 @@ open class VendorLLMProvider: SuperLLMProvider, LLMStreamingProviding {
         onChunk: @escaping @Sendable (LLMStreamChunk) async -> Void
     ) async throws -> LLMResponse {
         guard let configuration = openAIConfiguration else {
-            throw VendorAPIError.requestFailed("\(providerInfo.displayName) 未配置 OpenAI 端点")
+            throw VendorAPIError.requestFailed(String(format: pluginLocalization.string("%@ has no OpenAI endpoint configured"), providerInfo.displayName))
         }
         let adapter = OpenAICompatibleProviderAdapter(configuration: configuration)
         let (tools, reverseMap) = toolSchemas(from: request.tools)
@@ -285,7 +286,7 @@ open class VendorLLMProvider: SuperLLMProvider, LLMStreamingProviding {
         onChunk: @escaping @Sendable (LLMStreamChunk) async -> Void
     ) async throws -> LLMResponse {
         guard let configuration = anthropicConfiguration else {
-            throw VendorAPIError.requestFailed("\(providerInfo.displayName) 未配置 Anthropic 端点")
+            throw VendorAPIError.requestFailed(String(format: pluginLocalization.string("%@ has no Anthropic endpoint configured"), providerInfo.displayName))
         }
         let adapter = AnthropicCompatibleProviderAdapter(configuration: configuration)
         let (tools, reverseMap) = toolSchemas(from: request.tools)

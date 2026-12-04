@@ -1,4 +1,5 @@
 import Foundation
+import LumiLocalizationKit
 
 /// 供应商承载层的错误类型。
 public enum VendorAPIError: Error, LocalizedError, Sendable, Equatable {
@@ -28,21 +29,29 @@ public enum VendorAPIError: Error, LocalizedError, Sendable, Equatable {
     public var errorDescription: String? {
         switch self {
         case .missingAPIKey(let provider):
-            return "「\(provider)」尚未配置 API Key"
+            return String(format: pluginLocalization.string("Missing API key for: %@"), provider)
         case .apiKeyAccessFailed(let provider, let details):
-            return "读取「\(provider)」API Key 失败：\(details)"
+            return String(
+                format: pluginLocalization.string("Failed to read the %@ API key: %@"),
+                provider,
+                details
+            )
         case .invalidBaseURL(let url):
-            return "无效的 API 地址：\(url)"
+            return String(format: pluginLocalization.string("Invalid API URL: %@"), url)
         case .emptyResponse:
-            return "服务返回了空响应"
+            return pluginLocalization.string("The service returned an empty response")
         case .incompleteStream:
-            return "流式响应在收到结束信号前中断"
+            return pluginLocalization.string("The stream ended before the completion signal")
         case .httpStatus(let code, let summary, _):
-            return "服务返回 HTTP \(code)：\(summary)"
+            return String(
+                format: pluginLocalization.string("The service returned HTTP %lld: %@"),
+                code,
+                summary
+            )
         case .requestFailed(let details):
-            return "请求失败：\(details)"
+            return String(format: pluginLocalization.string("Request failed: %@"), details)
         case .decodingFailed(let details):
-            return "响应解析失败：\(details)"
+            return String(format: pluginLocalization.string("Failed to decode the response: %@"), details)
         }
     }
 }

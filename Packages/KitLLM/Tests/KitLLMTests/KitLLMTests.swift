@@ -123,7 +123,7 @@ struct KitLLMTests {
         )
 
         #expect(info.providerType == .relay)
-        #expect(info.providerType.displayName == "中转站")
+        #expect(info.providerType.displayName == "Relay")
     }
 
     // MARK: - reasoning_effort 档位
