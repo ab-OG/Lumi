@@ -182,20 +182,26 @@ struct VendorAPIErrorTests {
 
     @Test("错误描述覆盖全部用例")
     func errorDescriptions() {
-        #expect(VendorAPIError.missingAPIKey("OpenAI").errorDescription == "「OpenAI」尚未配置 API Key")
+        #expect(VendorAPIError.missingAPIKey("OpenAI").errorDescription == "Missing API key for: OpenAI")
         #expect(
             VendorAPIError.apiKeyAccessFailed(provider: "OpenAI", details: "denied").errorDescription
-                == "读取「OpenAI」API Key 失败：denied"
+                == "Failed to read the OpenAI API key: denied"
         )
-        #expect(VendorAPIError.invalidBaseURL("ftp://x").errorDescription == "无效的 API 地址：ftp://x")
-        #expect(VendorAPIError.emptyResponse.errorDescription == "服务返回了空响应")
-        #expect(VendorAPIError.incompleteStream.errorDescription == "流式响应在收到结束信号前中断")
+        #expect(VendorAPIError.invalidBaseURL("ftp://x").errorDescription == "Invalid API URL: ftp://x")
+        #expect(VendorAPIError.emptyResponse.errorDescription == "The service returned an empty response")
+        #expect(
+            VendorAPIError.incompleteStream.errorDescription
+                == "The stream ended before the completion signal"
+        )
         #expect(
             VendorAPIError.httpStatus(statusCode: 500, summary: "boom", retryAfterSeconds: nil).errorDescription
-                == "服务返回 HTTP 500：boom"
+                == "The service returned HTTP 500: boom"
         )
-        #expect(VendorAPIError.requestFailed("timeout").errorDescription == "请求失败：timeout")
-        #expect(VendorAPIError.decodingFailed("bad json").errorDescription == "响应解析失败：bad json")
+        #expect(VendorAPIError.requestFailed("timeout").errorDescription == "Request failed: timeout")
+        #expect(
+            VendorAPIError.decodingFailed("bad json").errorDescription
+                == "Failed to decode the response: bad json"
+        )
     }
 
     @Test("HTTP 错误便捷构造不带退避建议")
@@ -415,9 +421,9 @@ struct LLMProviderInfoTests {
 
     @Test("供应商类型的展示名与图标")
     func providerTypePresentation() {
-        #expect(LLMProviderType.cloudService.displayName == "云服务商")
-        #expect(LLMProviderType.relay.displayName == "中转站")
-        #expect(LLMProviderType.local.displayName == "本地")
+        #expect(LLMProviderType.cloudService.displayName == "Cloud service")
+        #expect(LLMProviderType.relay.displayName == "Relay")
+        #expect(LLMProviderType.local.displayName == "Local")
         #expect(LLMProviderType.cloudService.systemImage == "cloud")
         #expect(LLMProviderType.relay.systemImage == "arrow.triangle.branch")
         #expect(LLMProviderType.local.systemImage == "cpu")

@@ -1,4 +1,5 @@
 import Foundation
+import LumiLocalizationKit
 
 // MARK: - 消息角色
 
@@ -94,7 +95,11 @@ public enum LLMToolCallValidationError: Error, LocalizedError, Sendable, Equatab
     public var errorDescription: String? {
         switch self {
         case let .invalidArguments(toolCallID, toolName):
-            return "工具调用 \(toolName)（\(toolCallID)）的 arguments 不是有效 JSON 对象"
+            return String(
+                format: pluginLocalization.string("Tool call %@ (%@): arguments are not a valid JSON object"),
+                toolName,
+                toolCallID
+            )
         }
     }
 }

@@ -307,3 +307,25 @@ from day one (English source keys, en ≡ key, zh-Hans/zh-Hant/zh-HK/zh-TW).
   PluginRoutines` and `all` → 0 findings; `check-tool-failure-strings.py` pass;
   `swift build --package-path Packages/FactoryLumi` → Build complete (RoutinesPlugin
   wired in). Full xcodebuild app target not run in this environment.
+
+## KitLLM vendor error strings English (2026-12-03, `personal/english-kitllm-errors`)
+
+Found during Ankit's Debug-build testing: a DeepSeek HTTP 402 error rendered as
+「服务返回 HTTP 402：…」. Traced to `VendorAPIError.errorDescription` in
+Packages/KitLLM — a support package outside the plugin-localization gate, so
+its 8 hard-coded Chinese error strings survived the earlier slices. Migrated
+all user-visible KitLLM strings to English source keys routed through a new
+package-local `pluginLocalization` shim (KitAgentTool pattern): 8
+VendorAPIError cases, `LLMToolCallValidationError` (invalid tool-call
+arguments), 2 endpoint-missing `requestFailed` details in `VendorLLMProvider`,
+and `LLMProviderType.displayName` (Cloud service / Relay / Local). New
+`Resources/Localizable.xcstrings` with en + zh-Hans + zh-Hant + zh-HK + zh-TW
+for all 14 keys (original Chinese wording carried to the zh values); the
+adapter's `logger.error` "解析失败" line is log-only and left as-is. New
+`KitLLMCatalogIntegrityTests` (en≡key, 5 locales, placeholder parity, English
+keys, runtime English resolution incl. the exact HTTP 402 rendering). Verified:
+`swift test --package-path Packages/KitLLM` 214/214, gate OK (package + full
+repo), tool-failure-strings pass, catalog JSON valid, PluginAgentLoop +
+FactoryLumi + FactoryLumiACP builds green. Note: the DeepSeek 402 itself was
+the provider rejecting the request for insufficient account balance, not an
+app defect.

@@ -1,4 +1,5 @@
 import Foundation
+import LumiLocalizationKit
 
 /// Lumi 内全局唯一的模型标识。
 ///
@@ -81,9 +82,9 @@ public enum LLMProviderType: String, Sendable, Equatable, CaseIterable {
 
     public var displayName: String {
         switch self {
-        case .cloudService: return "云服务商"
-        case .relay: return "中转站"
-        case .local: return "本地"
+        case .cloudService: return pluginLocalization.string("Cloud service")
+        case .relay: return pluginLocalization.string("Relay")
+        case .local: return pluginLocalization.string("Local")
         }
     }
 
