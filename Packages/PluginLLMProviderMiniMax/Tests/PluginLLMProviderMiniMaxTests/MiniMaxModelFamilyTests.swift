@@ -15,6 +15,15 @@ struct MiniMaxModelFamilyTests {
 
     // MARK: - 家族识别
 
+    @Test("M4 系列识别为 m4 家族", arguments: [
+        "MiniMax-M4",
+        "MiniMax-M4-Highspeed",
+        "MiniMax-M4.1",
+    ])
+    func recognizesM4Family(_ modelID: String) {
+        #expect(MiniMaxModelFamily.family(for: modelID) == .m4)
+    }
+
     @Test("M3 系列识别为 m3 家族", arguments: [
         "MiniMax-M3",
         "MiniMax-M3.1-Flash",
@@ -41,7 +50,6 @@ struct MiniMaxModelFamilyTests {
         "MiniMax-Speech-2.8-HD",
         "MiniMax-H3",
         "MiniMax-Music-3.0",
-        "MiniMax-M4",
         "gpt-4o",
         "",
     ])
@@ -50,6 +58,13 @@ struct MiniMaxModelFamilyTests {
     }
 
     // MARK: - 元数据取值
+
+    @Test("M4 家族为 1M 上下文且支持视觉")
+    func m4FamilyMetadata() {
+        let family = MiniMaxModelFamily.m4
+        #expect(family.contextWindowSize == 1_000_000)
+        #expect(family.supportsVision == true)
+    }
 
     @Test("M3 家族为 1M 上下文且支持视觉")
     func m3FamilyMetadata() {
@@ -149,8 +164,9 @@ struct MiniMaxModelFamilyTests {
 
     @Test("静态清单 id 与上游实测返回逐字一致")
     func staticCatalogIDsMatchUpstream() {
-        // 上游 `GET /v1/models` 实测返回的 9 个 id
+        // 上游 `GET /v1/models` 实测返回的 10 个 id（M4 于 2026-12-03 发布）
         #expect(MiniMaxVendorModels.all.map(\.id) == [
+            "MiniMax-M4",
             "MiniMax-M3.1-Flash",
             "MiniMax-M3",
             "MiniMax-M2.7",
