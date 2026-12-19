@@ -5,10 +5,10 @@ import ProviderLLMManager
 /// MiniMax 供应商族：三个协议变体共用的模型列表。
 ///
 /// 元数据来源（2026-10 实测国内站 `GET /v1/models` + 官方文档）：
-/// - 上下文窗口：官方文档标注 M3 系列为 1,000,000；M2 系列为 204,800
+/// - 上下文窗口：官方文档标注 M4 系列与 M3 系列为 1,000,000；M2 系列为 204,800
 ///   （与服务端 `max_tokens` 上限报错 `> 196608` 相互印证）。
 /// - 视觉能力：官方文档明确「M2.7、M2.5、M2.1 和 M2 系列仅支持文本与工具
-///   调用相关内容块，不支持图片和视频输入」，仅 M3 / M3.1-Flash 支持图片。
+///   调用相关内容块，不支持图片和视频输入」，M4 / M3 / M3.1-Flash 支持图片。
 ///
 /// - Important: id 必须与上游 `/v1/models` **完全一致**，否则远程刷新后
 ///   会出现「清单里的旧 id」与「远程的真实 id」两个条目并存。历史清单里的
@@ -16,6 +16,7 @@ import ProviderLLMManager
 ///   已修正。
 enum MiniMaxVendorModels {
     static let all: [LLMModelInfo] = [
+        LLMModelInfo(id: "MiniMax-M4", contextWindowSize: 1_000_000, supportsVision: true),
         LLMModelInfo(id: "MiniMax-M3.1-Flash", contextWindowSize: 1_000_000, supportsVision: true),
         LLMModelInfo(id: "MiniMax-M3", contextWindowSize: 1_000_000, supportsVision: true),
         LLMModelInfo(id: "MiniMax-M2.7", contextWindowSize: 204_800, supportsVision: false),

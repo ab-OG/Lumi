@@ -14,6 +14,7 @@ import KitLLM
 ///
 /// | 家族 | 上下文窗口 | 视觉输入 |
 /// |------|-----------|---------|
+/// | M4.x | 1,000,000 | 支持图片 / 视频 |
 /// | M3.x | 1,000,000 | 支持图片 / 视频 |
 /// | M2.x | 204,800   | 仅文本与工具调用 |
 ///
@@ -26,6 +27,8 @@ import KitLLM
 ///   调用相关内容块，不支持图片和视频输入」，故 M2.x 一律 `supportsVision = false`。
 enum MiniMaxModelFamily: Sendable, Equatable {
 
+    /// M4 系列：1M 上下文，原生多模态。
+    case m4
     /// M3 系列：1M 上下文，原生多模态。
     case m3
     /// M2 系列：204,800 上下文，纯文本。
@@ -35,6 +38,8 @@ enum MiniMaxModelFamily: Sendable, Equatable {
 
     // MARK: - 常量
 
+    /// M4 系列上下文窗口。
+    static let m4ContextWindowSize = 1_000_000
     /// M3 系列上下文窗口。
     static let m3ContextWindowSize = 1_000_000
     /// M2 系列上下文窗口。
@@ -50,6 +55,7 @@ enum MiniMaxModelFamily: Sendable, Equatable {
     static func family(for modelID: String) -> MiniMaxModelFamily {
         guard let major = majorVersion(of: modelID) else { return .unknown }
         switch major {
+        case 4: return .m4
         case 3: return .m3
         case 2: return .m2
         default: return .unknown
@@ -59,6 +65,7 @@ enum MiniMaxModelFamily: Sendable, Equatable {
     /// 上下文窗口大小；未知家族返回 `nil`（交由上层按兜底值处理）。
     var contextWindowSize: Int? {
         switch self {
+        case .m4: return Self.m4ContextWindowSize
         case .m3: return Self.m3ContextWindowSize
         case .m2: return Self.m2ContextWindowSize
         case .unknown: return nil
@@ -68,7 +75,7 @@ enum MiniMaxModelFamily: Sendable, Equatable {
     /// 是否支持图片输入。
     var supportsVision: Bool {
         switch self {
-        case .m3: return true
+        case .m4, .m3: return true
         case .m2, .unknown: return false
         }
     }
