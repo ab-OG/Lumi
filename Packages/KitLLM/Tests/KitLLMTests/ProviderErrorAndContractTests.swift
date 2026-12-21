@@ -308,7 +308,7 @@ struct LLMConfigValidationTests {
     @Test("默认配置指向 Anthropic")
     func defaultConfigTargetsAnthropic() {
         #expect(LLMConfig.default.providerId == "anthropic")
-        #expect(LLMConfig.default.model == "claude-sonnet-4-20250514")
+        #expect(LLMConfig.default.model == "claude-sonnet-5-5")
         #expect(LLMConfig.default.temperature == nil)
     }
 }
