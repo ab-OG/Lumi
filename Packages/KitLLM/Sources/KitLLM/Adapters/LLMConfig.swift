@@ -9,7 +9,7 @@ import Foundation
 ///
 /// ```swift
 /// let config = LLMConfig(
-///     model: "claude-sonnet-4-20250514",
+///     model: "claude-sonnet-5-5",
 ///     providerId: "anthropic"
 /// )
 /// ```
@@ -43,7 +43,7 @@ public struct LLMConfig: Codable, Sendable, Equatable {
     ///
     /// 使用 Anthropic Claude 作为默认供应商。
     public static let `default` = LLMConfig(
-        model: "claude-sonnet-4-20250514",
+        model: "claude-sonnet-5-5",
         providerId: "anthropic",
         temperature: nil,
         maxTokens: nil,
