@@ -73,6 +73,8 @@ struct AnthropicProviderPluginTests {
 
         #expect(provider.providerID == "anthropic")
         #expect(provider.anthropicConfiguration?.baseURL == "https://api.anthropic.com/v1/messages")
+        // 官方端点支持显式缓存边界：长对话复用前缀，降低输入成本与首字延迟
+        #expect(provider.anthropicConfiguration?.enablesPromptCaching == true)
     }
 
     @Test("onBoot 在缺少 LLM 管理器时不抛错")
